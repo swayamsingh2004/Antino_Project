@@ -74,7 +74,11 @@ To use other files, keep the same file names and CSV headers, then reset the dat
 - In January only 1 casual day has been credited, so a 2-day casual request is refused.
 - Past dates in the current calendar year are allowed, because sick leave is often reported
   afterwards. An approver still has to accept it.
-- A request for a year with no holiday list is refused.
+- Next year's leave can be requested once that year's holidays are loaded. A request for a
+  year with no holiday list is refused.
+- Employees can cancel approved leave up to the day before it starts. From the start date
+  only HR can cancel it, and all its days return to the balance.
+- Only pending requests can be approved or rejected. To undo an approval, cancel the leave.
 
 **Attendance**
 - Weekends and holidays are labelled but can still be marked. Future dates and dates before
@@ -84,4 +88,16 @@ To use other files, keep the same file names and CSV headers, then reset the dat
 - Without `JWT_SECRET` the app creates a random one at startup, so logins reset on restart.
   Saved data is not affected.
 
-Rules for leave, attendance and employee editing are agreed here and built in later stages.
+Attendance, employee editing and the AI features are agreed here and built in later stages.
+
+## How the leave rules work
+
+- `server/leaveRules.ts` holds the calculations as pure functions. Credits are worked out
+  from the joining date when needed, so there is no monthly job.
+- `server/leaveService.ts` saves changes. Applying locks the employee row, then checks the
+  balance and inserts in one transaction, so two simultaneous requests cannot overspend.
+- Only pending and approved requests count as booked, so rejecting or cancelling returns
+  the days.
+- PostgreSQL itself refuses overlapping requests (`leave_no_overlap` in the migration).
+
+These are all plain rules. No LLM is involved.

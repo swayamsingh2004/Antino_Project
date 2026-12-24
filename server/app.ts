@@ -3,6 +3,7 @@ import cookieParser from 'cookie-parser';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import { ZodError } from 'zod';
 import { authRoutes, requireUser } from './auth.ts';
+import { HttpError } from './errors.ts';
 import { employeeRoutes } from './routes/employees.ts';
 
 export const app = express();
@@ -26,6 +27,10 @@ app.use(express.static(fileURLToPath(new URL('../dist', import.meta.url))));
 
 // Express sends every thrown error here.
 app.use((error: unknown, _req: Request, res: Response, _next: NextFunction) => {
+  if (error instanceof HttpError) {
+    res.status(error.status).json({ error: error.message });
+    return;
+  }
   if (error instanceof ZodError) {
     res.status(400).json({ error: error.issues.map((issue) => issue.message).join('. ') });
     return;
