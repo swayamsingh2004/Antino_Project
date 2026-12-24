@@ -3,6 +3,9 @@
 An HR portal for a fictional 40-person company: employees, attendance, leave and a dashboard,
 plus two AI features (a policy assistant and resume screening).
 
+**Live site:** https://northwind-hrms.onrender.com (on a free plan: if it has been idle, the first visit
+takes about a minute). Use the [demo logins](#demo-logins) below.
+
 **Stack:** Node, Express, TypeScript, PostgreSQL, React. One Docker image serves everything.
 
 ## Run it
