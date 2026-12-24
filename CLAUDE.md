@@ -22,7 +22,7 @@ explain. A smaller scope that works beats a large one that half works.
   and cancel, year boundary, two simultaneous requests
 - [x] **3.** Leave API and screens, then employees, attendance with monthly view, dashboard
 - [x] **4.** AI features, plus a script with 10 policy questions, 3 of them unanswerable
-- [ ] **5.** Validation errors, README, demo logins, deployment steps, one-page note, and a
+- [x] **5.** Validation errors, README, demo logins, deployment steps, one-page note, and a
   script for the 5-minute video
 
 ## Stack
