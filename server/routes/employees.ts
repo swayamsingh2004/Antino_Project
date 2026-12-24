@@ -1,6 +1,6 @@
-import { Router, type NextFunction, type Request, type Response } from 'express';
+import { Router } from 'express';
 import { z } from 'zod';
-import { canView } from '../access.ts';
+import { canView, requireHr } from '../access.ts';
 import { pool } from '../db.ts';
 import { addEmployee, setActive, updateEmployee } from '../employeeService.ts';
 import { HttpError } from '../errors.ts';
@@ -41,11 +41,6 @@ const passwordBody = z.object({
   password: z.string('Enter a password').min(8, 'The password needs at least 8 characters')
     .max(72, 'The password can be at most 72 characters'),
 });
-
-function requireHr(req: Request, _res: Response, next: NextFunction) {
-  if (req.user.role !== 'hr_admin') throw new HttpError(403, 'Only HR can do this');
-  next();
-}
 
 employeeRoutes.get('/', async (req, res) => {
   const { rows } = await pool.query(`${SELECT_EMPLOYEES} ORDER BY e.name`);

@@ -96,7 +96,39 @@ To use other files, keep the same file names and CSV headers, then reset the dat
 - Without `JWT_SECRET` the app creates a random one at startup, so logins reset on restart.
   Saved data is not affected.
 
-The AI features are agreed here and built in a later stage.
+**AI**
+- Resume screening results are shown but not saved. Screening again asks the LLM again.
+- The assistant answers from the leave policy PDF only, so other HR topics get "I don't know".
+
+## Which parts use an LLM
+
+| Part | LLM | Plain rules |
+|---|---|---|
+| Policy assistant | Finds the section and writes the answer | Split the PDF into sections; check the quote is in the named section, otherwise reply "I don't know" |
+| Resume screening | Judges each requirement and picks a quote | Read the PDFs; check the quote is in the resume, otherwise mark it not supported |
+| Leave, attendance, employees, dashboard, access | Not used | Everything |
+
+The pages that use an LLM are marked (AI) in the menu.
+
+**Turn it on:** copy `.env.example` to `.env`, set `GROQ_API_KEY` (free from
+https://console.groq.com), and run `docker compose up --build` again. Without a key the app runs
+and the AI pages say they are disabled.
+
+**Model:** `openai/gpt-oss-120b` on Groq, chosen on 24 December 2026 because Groq lists it as a
+production model and it supports strict JSON output. `AI_MODEL` and `AI_BASE_URL` change it.
+
+**Try the assistant:** `docker compose exec app npm run ask-policy` asks the real LLM 10
+questions, 3 of them unanswerable, and prints the result of each.
+
+**Known limits**
+- The quote check proves that a quote is real, not that the LLM understood it. The quote is always
+  shown so a person can judge.
+- Questions and resumes are sent as data, apart from the instructions, and the LLM is told to
+  ignore orders inside them. One sample resume contains such an order. This lowers the risk but
+  cannot remove it.
+- Policy text, questions and resume text are sent to Groq.
+- Groq's free plan allows about 10 requests a minute. The app waits and retries, then asks the
+  user to try again.
 
 ## How the leave rules work
 

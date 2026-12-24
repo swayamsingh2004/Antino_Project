@@ -5,6 +5,7 @@ import { ZodError } from 'zod';
 import { authRoutes, requireUser } from './auth.ts';
 import { todayInIndia } from './dates.ts';
 import { HttpError } from './errors.ts';
+import { aiRoutes } from './routes/ai.ts';
 import { attendanceRoutes } from './routes/attendance.ts';
 import { dashboardRoutes } from './routes/dashboard.ts';
 import { employeeRoutes } from './routes/employees.ts';
@@ -25,6 +26,7 @@ app.use('/api/employees', employeeRoutes);
 app.use('/api/leave', leaveRoutes);
 app.use('/api/attendance', attendanceRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/ai', aiRoutes);
 app.use('/api', (_req, res) => {
   res.status(404).json({ error: 'Not found' });
 });

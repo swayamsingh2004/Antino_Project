@@ -15,3 +15,13 @@ Real mistakes the AI (Claude Code) made in this project, and how we caught them.
   table, so HR's "Deactivate" button was cut off in a 1280px-wide window. All tests passed,
   because they do not look at the screen. Caught by checking screenshots of the running app.
   Fixed by widening the page in `client/src/styles.css`.
+
+## Stage 4
+
+- **Resume screening missed a clear match.** One resume says "Write end-to-end tests with
+  Playwright", but the LLM marked "Experience writing automated tests" as not supported. The
+  unit tests passed, because they use a fake LLM. Caught by reading the live results against the
+  resumes. Repeating the request gave different answers, and the LLM's reasoning showed it had
+  skipped requirements ("Others not supported"). Fixed in `server/ai/resumes.ts` by making it
+  check one requirement at a time and find a quote before deciding, and by allowing more
+  reasoning. The same resume was then correct 5 times out of 5.

@@ -12,6 +12,8 @@ nav a[aria-current] { background: #e6edfb; color: #1f4fbf; font-weight: 600; }
 .who { margin-left: auto; color: #566074; }
 main { max-width: 1400px; margin: 24px auto; padding: 0 24px; }
 
+footer { max-width: 1400px; margin: 0 auto; padding: 0 24px 24px; }
+
 .center { text-align: center; margin-top: 80px; }
 .muted { color: #566074; font-size: 13px; }
 p.muted { margin: 8px 0; }
@@ -23,6 +25,7 @@ p.muted { margin: 8px 0; }
 .scroll { overflow-x: auto; }
 .login { width: min(360px, calc(100% - 32px)); margin: 12vh auto 0; padding: 24px; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.row h2 { margin: 0; }
 .toolbar { margin-bottom: 16px; }
 .toolbar input { width: 320px; max-width: 100%; margin: 0; }
 .toolbar select { width: auto; margin: 0; }
@@ -45,6 +48,8 @@ td.wrap { white-space: normal; min-width: 120px; overflow-wrap: anywhere; }
 th { color: #566074; font-size: 13px; }
 
 .tag { padding: 2px 8px; border-radius: 10px; background: #eceff4; font-size: 13px; }
+.notice { background: #fdf0d0; border-color: #ecd9a4; }
+blockquote { margin: 8px 0; padding-left: 12px; border-left: 3px solid #b9c0cc; }
 .tag.pending { background: #fdf0d0; }
 .tag.approved { background: #d9f2e3; }
 .tag.rejected { background: #fbe0dd; }
