@@ -1,0 +1,41 @@
+employee_code,name,email,phone,address,department,job_title,role,manager_email,join_date
+NW001,Ananya Rao,ananya.rao@northwindlabs.example,+91 00000 00001,"3 Baner, Pune",Human Resources,HR Manager,hr_admin,kavita.joshi@northwindlabs.example,2021-04-05
+NW002,Vikram Menon,vikram.menon@northwindlabs.example,+91 00000 00002,"6 Sector 29, Gurugram",Engineering,Engineering Manager,manager,,2020-07-01
+NW003,Meera Iyer,meera.iyer@northwindlabs.example,+91 00000 00003,"9 Kondapur, Hyderabad",Design,Design Manager,manager,vikram.menon@northwindlabs.example,2021-09-13
+NW004,Rohan Kapoor,rohan.kapoor@northwindlabs.example,+91 00000 00004,"12 Adyar, Chennai",Sales,Sales Manager,manager,,2020-11-02
+NW005,Kavita Joshi,kavita.joshi@northwindlabs.example,+91 00000 00005,"15 MG Road, Bengaluru",Operations,Operations Manager,manager,,2020-07-01
+NW006,Farhan Sheikh,farhan.sheikh@northwindlabs.example,+91 00000 00006,"18 Baner, Pune",Customer Support,Support Manager,manager,,2022-02-14
+NW007,Arjun Nair,arjun.nair@northwindlabs.example,+91 00000 00007,"21 Sector 29, Gurugram",Engineering,Software Engineer,employee,vikram.menon@northwindlabs.example,2023-03-06
+NW008,Sneha Kulkarni,sneha.kulkarni@northwindlabs.example,+91 00000 00008,"24 Kondapur, Hyderabad",Engineering,Senior Software Engineer,employee,vikram.menon@northwindlabs.example,2021-08-16
+NW009,Aditya Verma,aditya.verma@northwindlabs.example,+91 00000 00009,"27 Adyar, Chennai",Engineering,Software Engineer,employee,vikram.menon@northwindlabs.example,2024-01-08
+NW010,Divya Reddy,divya.reddy@northwindlabs.example,+91 00000 00010,"30 MG Road, Bengaluru",Engineering,QA Engineer,employee,vikram.menon@northwindlabs.example,2022-06-20
+NW011,Karthik Subramanian,karthik.subramanian@northwindlabs.example,+91 00000 00011,"33 Baner, Pune",Engineering,DevOps Engineer,employee,vikram.menon@northwindlabs.example,2022-10-03
+NW012,Nisha Agarwal,nisha.agarwal@northwindlabs.example,+91 00000 00012,"36 Sector 29, Gurugram",Engineering,Software Engineer,employee,vikram.menon@northwindlabs.example,2026-03-02
+NW013,Rahul Deshpande,rahul.deshpande@northwindlabs.example,+91 00000 00013,"39 Kondapur, Hyderabad",Engineering,Software Engineer,employee,vikram.menon@northwindlabs.example,2026-07-15
+NW014,Tanvi Shah,tanvi.shah@northwindlabs.example,+91 00000 00014,"42 Adyar, Chennai",Engineering,Data Engineer,employee,vikram.menon@northwindlabs.example,2026-09-16
+NW015,Manish Yadav,manish.yadav@northwindlabs.example,+91 00000 00015,"45 MG Road, Bengaluru",Engineering,Senior Software Engineer,employee,vikram.menon@northwindlabs.example,2020-12-07
+NW016,Priya Pillai,priya.pillai@northwindlabs.example,+91 00000 00016,"48 Baner, Pune",Engineering,QA Engineer,employee,vikram.menon@northwindlabs.example,2025-05-19
+NW017,Ishaan Gupta,ishaan.gupta@northwindlabs.example,+91 00000 00017,"51 Sector 29, Gurugram",Design,Product Designer,employee,meera.iyer@northwindlabs.example,2023-07-10
+NW018,Ritika Malhotra,ritika.malhotra@northwindlabs.example,+91 00000 00018,"54 Kondapur, Hyderabad",Design,UX Researcher,employee,meera.iyer@northwindlabs.example,2024-04-01
+NW019,Zoya Khan,zoya.khan@northwindlabs.example,+91 00000 00019,"57 Adyar, Chennai",Design,Visual Designer,employee,meera.iyer@northwindlabs.example,2025-11-17
+NW020,Dev Chatterjee,dev.chatterjee@northwindlabs.example,+91 00000 00020,"60 MG Road, Bengaluru",Design,Product Designer,employee,meera.iyer@northwindlabs.example,2026-06-22
+NW021,Pooja Bhatt,pooja.bhatt@northwindlabs.example,+91 00000 00021,"63 Baner, Pune",Sales,Account Executive,employee,rohan.kapoor@northwindlabs.example,2022-01-10
+NW022,Siddharth Jain,siddharth.jain@northwindlabs.example,+91 00000 00022,"66 Sector 29, Gurugram",Sales,Account Executive,employee,rohan.kapoor@northwindlabs.example,2023-09-04
+NW023,Neha Saxena,neha.saxena@northwindlabs.example,+91 00000 00023,"69 Kondapur, Hyderabad",Sales,Sales Associate,employee,rohan.kapoor@northwindlabs.example,2024-08-12
+NW024,Harpreet Singh,harpreet.singh@northwindlabs.example,+91 00000 00024,"72 Adyar, Chennai",Sales,Business Development Executive,employee,rohan.kapoor@northwindlabs.example,2021-05-24
+NW025,Lakshmi Narayanan,lakshmi.narayanan@northwindlabs.example,+91 00000 00025,"75 MG Road, Bengaluru",Sales,Account Executive,employee,rohan.kapoor@northwindlabs.example,2025-02-03
+NW026,Gaurav Mishra,gaurav.mishra@northwindlabs.example,+91 00000 00026,"78 Baner, Pune",Sales,Sales Associate,employee,rohan.kapoor@northwindlabs.example,2026-04-15
+NW027,Aisha Siddiqui,aisha.siddiqui@northwindlabs.example,+91 00000 00027,"81 Sector 29, Gurugram",Sales,Sales Associate,employee,rohan.kapoor@northwindlabs.example,2026-10-19
+NW028,Suresh Patil,suresh.patil@northwindlabs.example,+91 00000 00028,"84 Kondapur, Hyderabad",Operations,Finance Executive,employee,kavita.joshi@northwindlabs.example,2021-01-18
+NW029,Deepa Krishnan,deepa.krishnan@northwindlabs.example,+91 00000 00029,"87 Adyar, Chennai",Operations,Accountant,employee,kavita.joshi@northwindlabs.example,2022-08-08
+NW030,Imran Qureshi,imran.qureshi@northwindlabs.example,+91 00000 00030,"90 MG Road, Bengaluru",Operations,Office Administrator,employee,kavita.joshi@northwindlabs.example,2023-05-15
+NW031,Shruti Bansal,shruti.bansal@northwindlabs.example,+91 00000 00031,"93 Baner, Pune",Operations,Procurement Executive,employee,kavita.joshi@northwindlabs.example,2024-10-07
+NW032,Nikhil Rane,nikhil.rane@northwindlabs.example,+91 00000 00032,"96 Sector 29, Gurugram",Operations,IT Support Specialist,employee,kavita.joshi@northwindlabs.example,2025-07-01
+NW033,Fatima Ansari,fatima.ansari@northwindlabs.example,+91 00000 00033,"99 Kondapur, Hyderabad",Operations,Finance Executive,employee,kavita.joshi@northwindlabs.example,2026-02-16
+NW034,Varun Choudhary,varun.choudhary@northwindlabs.example,+91 00000 00034,"102 Adyar, Chennai",Customer Support,Support Specialist,employee,farhan.sheikh@northwindlabs.example,2022-03-21
+NW035,Anjali Thomas,anjali.thomas@northwindlabs.example,+91 00000 00035,"105 MG Road, Bengaluru",Customer Support,Support Specialist,employee,farhan.sheikh@northwindlabs.example,2023-01-09
+NW036,Joseph Mathew,joseph.mathew@northwindlabs.example,+91 00000 00036,"108 Baner, Pune",Customer Support,Senior Support Specialist,employee,farhan.sheikh@northwindlabs.example,2022-04-11
+NW037,Sanya Arora,sanya.arora@northwindlabs.example,+91 00000 00037,"111 Sector 29, Gurugram",Customer Support,Support Specialist,employee,farhan.sheikh@northwindlabs.example,2024-06-17
+NW038,Rakesh Kumar,rakesh.kumar@northwindlabs.example,+91 00000 00038,"114 Kondapur, Hyderabad",Customer Support,Support Specialist,employee,farhan.sheikh@northwindlabs.example,2025-09-08
+NW039,Bhavna Solanki,bhavna.solanki@northwindlabs.example,+91 00000 00039,"117 Adyar, Chennai",Customer Support,Support Specialist,employee,farhan.sheikh@northwindlabs.example,2026-08-03
+NW040,Tarun Bose,tarun.bose@northwindlabs.example,+91 00000 00040,"120 MG Road, Bengaluru",Customer Support,Support Specialist,employee,farhan.sheikh@northwindlabs.example,2026-12-01
