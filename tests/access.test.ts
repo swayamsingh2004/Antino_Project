@@ -1,9 +1,7 @@
-import type { Server } from 'node:http';
-import type { AddressInfo } from 'node:net';
-import { afterAll, beforeAll, describe, expect, test } from 'vitest';
-import { app } from '../server/app.ts';
+import { describe, expect, test } from 'vitest';
 import { pool } from '../server/db.ts';
 import { seed } from '../server/seed.ts';
+import { get, idOf, login, PASSWORD, startApp, tryLogin } from './http.ts';
 
 // These tests send real HTTP requests to the real app and a real database.
 const HR = 'ananya.rao@northwindlabs.example';
@@ -14,40 +12,11 @@ const OUTSIDER = 'pooja.bhatt@northwindlabs.example'; // Sales
 const SUB_MANAGER = 'meera.iyer@northwindlabs.example'; // manager who reports to Vikram
 const INDIRECT = 'ishaan.gupta@northwindlabs.example'; // reports to Meera
 
-const PASSWORD = process.env.SEED_PASSWORD || 'Northwind@123';
-let server: Server;
-let base: string;
-
-beforeAll(async () => {
-  await new Promise<void>((ready) => {
-    server = app.listen(0, () => ready()); // 0 = any free port
-  });
-  base = `http://localhost:${(server.address() as AddressInfo).port}/api`;
-});
-afterAll(async () => {
-  server.close();
-  await pool.end();
-});
-
-const tryLogin = (email: string, password: string) =>
-  fetch(`${base}/login`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password }),
-  });
-
-async function login(email: string) {
-  const response = await tryLogin(email, PASSWORD);
-  expect(response.status).toBe(200);
-  return response.headers.get('set-cookie')!.split(';')[0]!;
-}
-const get = (path: string, cookie = '') => fetch(base + path, { headers: { cookie } });
-const idOf = async (email: string) =>
-  (await pool.query('SELECT id FROM employees WHERE email = $1', [email])).rows[0].id;
+startApp();
 
 describe('login', () => {
   test('every route needs a login', async () => {
-    for (const path of ['/me', '/employees', '/employees/1', '/anything']) {
+    for (const path of ['/me', '/employees', '/employees/1', '/leave', '/attendance/1', '/dashboard', '/anything']) {
       expect((await get(path)).status, path).toBe(401);
     }
   });

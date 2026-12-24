@@ -17,7 +17,7 @@ explain. A smaller scope that works beats a large one that half works.
 ## Stages
 - [x] **1.** Repo, Docker, schema, sample files, seed, login, roles, and access tests that
   include an employee requesting another employee's record
-- [ ] **2.** Leave rules. Explain the approach first and wait for the user's OK. Then write
+- [x] **2.** Leave rules. Explain the approach first and wait for the user's OK. Then write
   tests before code: holiday weekend, overlap, reserved balance, mid-year joiner, reject
   and cancel, year boundary, two simultaneous requests
 - [ ] **3.** Leave API and screens, then employees, attendance with monthly view, dashboard

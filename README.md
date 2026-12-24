@@ -60,6 +60,11 @@ To use other files, keep the same file names and CSV headers, then reset the dat
 - If a manager is deactivated, HR handles their team's approvals.
 - The last active HR admin cannot be deactivated or demoted.
 - HR sets a new employee's password when adding them. There is no reset screen.
+- Employees can edit their own phone and address. Email is the login, so only HR changes it.
+- Someone who still manages a team cannot be changed to the employee role until the team
+  has another manager.
+- HR can reactivate a deactivated account, to undo a mistake.
+- A joining date cannot be moved past leave or attendance the person already has.
 - All logged-in users can use the policy assistant. Only HR can screen resumes.
 
 **Leave**
@@ -83,12 +88,15 @@ To use other files, keep the same file names and CSV headers, then reset the dat
 **Attendance**
 - Weekends and holidays are labelled but can still be marked. Future dates and dates before
   joining cannot.
+- Approved leave is labelled "On leave" and does not create an attendance mark. If someone
+  is marked on a leave day, the dashboard counts the mark.
+- A manager's dashboard counts their direct reports, not the manager.
 
 **Setup**
 - Without `JWT_SECRET` the app creates a random one at startup, so logins reset on restart.
   Saved data is not affected.
 
-Attendance, employee editing and the AI features are agreed here and built in later stages.
+The AI features are agreed here and built in a later stage.
 
 ## How the leave rules work
 
@@ -100,4 +108,4 @@ Attendance, employee editing and the AI features are agreed here and built in la
   the days.
 - PostgreSQL itself refuses overlapping requests (`leave_no_overlap` in the migration).
 
-These are all plain rules. No LLM is involved.
+Leave, attendance, employees and the dashboard are all plain rules. No LLM is involved.

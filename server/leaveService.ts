@@ -102,19 +102,29 @@ export async function decideLeave(user: User, requestId: number, decision: 'appr
   });
 }
 
+/** Used when cancelling, and by the leave list to decide whether to show a Cancel button. */
+export function whyCannotCancel(
+  user: User,
+  request: { employee_id: number; status: string; start_date: string },
+  today: string,
+): HttpError | null {
+  const isHr = user.role === 'hr_admin';
+  if (!isHr && request.employee_id !== user.id) {
+    return new HttpError(403, 'You can cancel only your own leave');
+  }
+  if (request.status !== 'pending' && request.status !== 'approved') {
+    return new HttpError(409, `This request is already ${request.status}`);
+  }
+  if (!isHr && request.status === 'approved' && request.start_date <= today) {
+    return new HttpError(409, 'This leave has already started. Please ask HR to cancel it');
+  }
+  return null;
+}
+
 export async function cancelLeave(user: User, requestId: number, today = todayInIndia()) {
   return transaction(async (client) => {
-    const request = await lockRequest(client, requestId);
-    const isHr = user.role === 'hr_admin';
-    if (!isHr && request.employee_id !== user.id) {
-      throw new HttpError(403, 'You can cancel only your own leave');
-    }
-    if (request.status !== 'pending' && request.status !== 'approved') {
-      throw new HttpError(409, `This request is already ${request.status}`);
-    }
-    if (!isHr && request.status === 'approved' && request.start_date <= today) {
-      throw new HttpError(409, 'This leave has already started. Please ask HR to cancel it');
-    }
+    const problem = whyCannotCancel(user, await lockRequest(client, requestId), today);
+    if (problem) throw problem;
     return setStatus(client, requestId, 'cancelled', user.id);
   });
 }
