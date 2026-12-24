@@ -25,3 +25,13 @@ Real mistakes the AI (Claude Code) made in this project, and how we caught them.
   skipped requirements ("Others not supported"). Fixed in `server/ai/resumes.ts` by making it
   check one requirement at a time and find a quote before deciding, and by allowing more
   reasoning. The same resume was then correct 5 times out of 5.
+
+## Stage 5
+
+- **Bad input could crash a request.** The AI's error handling missed cases it did not expect:
+  an invisible "null" character in a text field, an oversized request and a broken web address
+  all gave a 500 "Something went wrong". Caught by sending about 35 kinds of bad input to every
+  route. Tests were added first, then `server/app.ts` was fixed to answer with a clear message.
+- **The fix for that gave wrong messages elsewhere.** A missing month then said "The request must be a
+  JSON object". The tests passed, because they checked only the status code. Caught by running the
+  same bad input again and reading every answer. Fixed, and the tests now check the message too.

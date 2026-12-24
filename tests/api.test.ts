@@ -57,7 +57,7 @@ describe('leave', () => {
   });
   test('bad input gives clear messages', async () => {
     expect(await errorOf(await send('POST', '/leave', { type: 'party', startDate: '2027-02-30', endDate: '2027-03-01' }, arjun)))
-      .toEqual([400, 'Choose casual or sick leave. Enter a valid date']);
+      .toEqual([400, 'Choose casual or sick leave. Enter a valid first day']);
     expect((await get('/leave/balance', arjun)).status).toBe(400);
     expect((await send('POST', '/leave/abc/approve', {}, hr)).status).toBe(400);
     expect((await send('POST', '/leave/999999/approve', {}, hr)).status).toBe(404);
@@ -206,5 +206,40 @@ describe('dashboard', () => {
     const { headcount } = await (await get('/dashboard', hr)).json();
     await send('PUT', `/employees/${poojaId}/active`, { active: true }, hr);
     expect(headcount).toBe(39);
+  });
+});
+
+describe('unusual input gets a clear 400-type answer, never a crash', () => {
+  const leave = { type: 'sick', startDate: '2027-01-04', endDate: '2027-01-04', reason: '' };
+
+  test('missing or wrong login fields', async () => {
+    expect(await errorOf(await send('POST', '/login', { email: 1 }))).toEqual([400, 'Enter your email. Enter your password']);
+    expect(await errorOf(await send('POST', '/login', []))).toEqual([400, 'The request must be a JSON object']);
+  });
+  test('a character PostgreSQL cannot store', async () => {
+    expect(await errorOf(await send('POST', '/leave', { ...leave, reason: 'a\u0000b' }, arjun)))
+      .toEqual([400, 'The text contains a character that cannot be saved']);
+  });
+  test('a request that is too large, or a broken address', async () => {
+    expect(await errorOf(await send('POST', '/leave', { ...leave, reason: 'x'.repeat(200_000) }, arjun)))
+      .toEqual([413, 'The request is too large']);
+    expect(await errorOf(await get('/employees/%E0%A4%A', hr))).toEqual([400, 'The request could not be understood']);
+  });
+  test('a missing or wrong value in the address', async () => {
+    expect(await errorOf(await get(`/attendance/${arjunId}`, arjun))).toEqual([400, 'Choose a month']);
+    expect(await errorOf(await get('/employees/abc', hr))).toEqual([400, 'The id must be a number']);
+  });
+  test('each date is named, and only once', async () => {
+    expect(await errorOf(await send('POST', '/leave', { type: 'sick', startDate: '', endDate: '01/02/2027' }, arjun)))
+      .toEqual([400, 'Enter a valid first day. Enter a valid last day']);
+  });
+  test('employee form fields', async () => {
+    const [status, message] = await errorOf(await send('POST', '/employees', { manager_id: 'abc' }, hr));
+    expect(status).toBe(400);
+    expect(message).toContain('Choose a manager from the list. Enter a valid joining date');
+    // bcrypt ignores everything after 72 bytes, and an emoji takes 4.
+    const record1 = { ...await record(poojaId), employee_code: 'TEST1', email: 'test1@northwindlabs.example' };
+    expect(await errorOf(await send('POST', '/employees', { ...record1, password: '😀'.repeat(30) }, hr)))
+      .toEqual([400, 'The password is too long']);
   });
 });

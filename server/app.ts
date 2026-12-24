@@ -41,11 +41,20 @@ app.use((error: unknown, _req: Request, res: Response, _next: NextFunction) => {
     return;
   }
   if (error instanceof ZodError) {
-    res.status(400).json({ error: error.issues.map((issue) => issue.message).join('. ') });
+    // "expected object" means the whole body is missing or is something else, such as a list.
+    const messages = error.issues.map((issue) =>
+      issue.code === 'invalid_type' && issue.expected === 'object' ? 'The request must be a JSON object' : issue.message);
+    res.status(400).json({ error: [...new Set(messages)].join('. ') });
     return;
   }
-  if (error instanceof SyntaxError && 'body' in error) {
-    res.status(400).json({ error: 'The request is not valid JSON' });
+  const { status, code } = error as { status?: number; code?: string };
+  if (code === '22021') { // PostgreSQL cannot store the invisible "null" character
+    res.status(400).json({ error: 'The text contains a character that cannot be saved' });
+    return;
+  }
+  if (status && status >= 400 && status < 500) { // Express refused the request before our code ran
+    const message = status === 413 ? 'The request is too large' : 'The request could not be understood';
+    res.status(status).json({ error: message });
     return;
   }
   console.error(error);

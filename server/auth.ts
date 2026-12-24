@@ -21,8 +21,8 @@ const COOKIE = 'session';
 const EIGHT_HOURS = 8 * 60 * 60; // seconds
 
 const loginBody = z.object({
-  email: z.string().trim().toLowerCase().min(1, 'Enter your email'),
-  password: z.string().min(1, 'Enter your password'),
+  email: z.string('Enter your email').trim().toLowerCase().min(1, 'Enter your email'),
+  password: z.string('Enter your password').min(1, 'Enter your password'),
 });
 
 export const authRoutes = Router();

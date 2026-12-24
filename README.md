@@ -1,30 +1,46 @@
 # Northwind Labs HRMS
 
-An HR portal for a fictional 40-person company: employees, attendance, leave and a
-dashboard, with two AI features. Built in stages; this README grows with each stage.
+An HR portal for a fictional 40-person company: employees, attendance, leave and a dashboard,
+plus two AI features (a policy assistant and resume screening).
+
+**Stack:** Node, Express, TypeScript, PostgreSQL, React. One Docker image serves everything.
 
 ## Run it
 
-You need Docker. From this folder:
+You need Docker (Docker Desktop on Mac and Windows). The commands are the same everywhere:
 
 ```
+git clone https://github.com/swayamsingh2004/Antino_Project.git
+cd Antino_Project
 docker compose up --build
 ```
 
-Then open http://localhost:3000. The first start creates the tables and loads the sample
-data. Data is kept across restarts. No `.env` file is needed; `.env.example` lists the
-optional settings.
+Then open http://localhost:3000. The first start creates the tables and loads the sample data.
+Data is kept across restarts. No `.env` file is needed; `.env.example` lists the optional
+settings. The AI pages need a key, see [Which parts use an LLM](#which-parts-use-an-llm).
 
 ## Demo logins
 
-The password for every seeded account is `Northwind@123`. It is a demo password for
-fictional accounts, not a secret.
+The password for every seeded account is `Northwind@123`. It is a demo password for fictional
+accounts, not a secret.
 
-| Role | Email |
-|---|---|
-| HR admin | ananya.rao@northwindlabs.example |
-| Manager (Engineering) | vikram.menon@northwindlabs.example |
-| Employee (Engineering) | arjun.nair@northwindlabs.example |
+| Role | Email | Good for checking |
+|---|---|---|
+| HR admin | ananya.rao@northwindlabs.example | Everything |
+| Manager | vikram.menon@northwindlabs.example | Engineering team, approvals |
+| Manager | meera.iyer@northwindlabs.example | A manager who reports to another manager |
+| Employee | arjun.nair@northwindlabs.example | Reports to Vikram |
+| Employee | rahul.deshpande@northwindlabs.example | Joined 15 July 2026: 6 casual, 4 sick by December |
+| Employee | tanvi.shah@northwindlabs.example | Joined 16 September 2026: 3 casual, 2.5 sick by December |
+
+## Quick checks
+
+- **Holiday weekend:** as Arjun, apply for sick leave from 22 to 27 January 2027. It counts 3 days:
+  the weekend and Republic Day (Tuesday 26 January) are skipped.
+- **Balance in January:** only 1 casual day is credited by January, so a request for 2 casual days
+  that month is correctly refused. Sick leave has all 8 days.
+- **Another employee's record:** as Arjun, open `/api/employees/1`. The server answers 403.
+- **Unanswerable question:** ask the policy assistant about maternity leave. It says "I don't know".
 
 ## Tests
 
@@ -32,7 +48,9 @@ fictional accounts, not a secret.
 docker compose run --rm --build app npm test
 ```
 
-Tests use a separate database, `hrms_test`, which is recreated on every run.
+Tests cover access, the leave rules, simultaneous requests, input validation and the AI checks
+(with a fake LLM, so no key is needed). They use a separate database, `hrms_test`, which is
+recreated on every run.
 
 ## Sample data
 
@@ -141,3 +159,27 @@ questions, 3 of them unanswerable, and prints the result of each.
 - PostgreSQL itself refuses overlapping requests (`leave_no_overlap` in the migration).
 
 Leave, attendance, employees and the dashboard are all plain rules. No LLM is involved.
+
+## Put it online (Render)
+
+`render.yaml` describes the app and its database, so there is little to set up.
+
+1. Push this repo to GitHub.
+2. On https://dashboard.render.com choose **New**, then **Blueprint**, and connect the repo.
+3. Paste your key when Render asks for `GROQ_API_KEY`. It is stored by Render, not in the repo.
+4. Apply, wait for the first deploy, and open the service's `onrender.com` address.
+
+On Render's free plan (checked 24 December 2026) the app sleeps after 15 minutes without visitors,
+and the next visit takes about a minute. The free database expires after 30 days.
+
+## Where things are
+
+| Path | Contents |
+|---|---|
+| `server/` | Express app. `routes/` handles requests, `leaveRules.ts` has the leave calculations, `ai/` has the LLM code |
+| `server/migrations/` | Database tables |
+| `client/src/` | React screens |
+| `tests/` | Automated tests |
+| `data/` | Sample files loaded at the first start |
+| `NOTE.md` | One-page note |
+| `AI_LOG.md` | Mistakes the AI made, and how they were caught |

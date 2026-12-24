@@ -58,7 +58,7 @@ attendanceRoutes.get('/:employeeId', async (req, res) => {
 // HR can mark any day for anyone. Everyone else can mark only themselves, only today.
 attendanceRoutes.put('/:employeeId/:date', async (req, res) => {
   const employeeId = idParam.parse(req.params.employeeId);
-  const date = dateField.parse(req.params.date);
+  const date = dateField('date').parse(req.params.date);
   const { status } = statusBody.parse(req.body);
   const today = todayInIndia();
 

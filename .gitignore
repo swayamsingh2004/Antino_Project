@@ -3,3 +3,7 @@ node_modules/
 dist/
 .DS_Store
 *.log
+
+# My own working files, not part of the project
+Antino_Technical_Assessment_Round_1.pdf
+VIDEO_SCRIPT.md

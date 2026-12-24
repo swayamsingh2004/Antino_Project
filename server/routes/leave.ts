@@ -10,8 +10,8 @@ export const leaveRoutes = Router();
 
 const applyBody = z.object({
   type: z.enum(['casual', 'sick'], 'Choose casual or sick leave'),
-  startDate: dateField,
-  endDate: dateField,
+  startDate: dateField('first day'),
+  endDate: dateField('last day'),
   reason: z.string().trim().max(500, 'The reason can be at most 500 characters').default(''),
 });
 
@@ -42,7 +42,7 @@ leaveRoutes.get('/', async (req, res) => {
 
 // The logged-in user's own balance on a given date.
 leaveRoutes.get('/balance', async (req, res) => {
-  const { date } = z.object({ date: dateField }).parse(req.query);
+  const { date } = z.object({ date: dateField('date') }).parse(req.query);
   res.json({
     casual: await getBalance(req.user.id, 'casual', date),
     sick: await getBalance(req.user.id, 'sick', date),

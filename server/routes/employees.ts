@@ -33,13 +33,13 @@ const employeeBody = z.object({
   department: required('department'),
   job_title: required('job title'),
   role: z.enum(['hr_admin', 'manager', 'employee'], 'Choose a role'),
-  manager_id: idParam.nullable(),
-  join_date: dateField,
+  manager_id: z.int('Choose a manager from the list').positive('Choose a manager from the list').nullable(),
+  join_date: dateField('joining date'),
 });
 
 const passwordBody = z.object({
   password: z.string('Enter a password').min(8, 'The password needs at least 8 characters')
-    .max(72, 'The password can be at most 72 characters'),
+    .refine((password) => Buffer.byteLength(password) <= 72, 'The password is too long'), // bcrypt's limit
 });
 
 employeeRoutes.get('/', async (req, res) => {
